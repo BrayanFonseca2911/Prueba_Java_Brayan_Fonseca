@@ -1,8 +1,8 @@
-package com.campuslands.Ejercicios;
+package com.campuslands.Ejercicios.PARTE_1;
 
 import java.util.Locale;
 
-public class Ejercicios {
+public class Ejercicio1 {
     // 1. Estadísticas de un arreglo
     //Reciba un arreglo de enteros y muestre el mayor, el menor, el promedio (con dos decimales) y cuántos
     //números son pares. En este ejercicio no use streams ni Arrays.sort.
