@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Ejercicio5 {
+    //Validar contraseña
+    //Implemente un metodo que indique si una contraseña es válida: mínimo 8 caracteres, al menos una letra
+    //mayúscula, una minúscula y un número. Si no es válida, muestre qué regla no cumple.
     public static String ValidarContrasena(String contrasena) {
         if (contrasena == null || contrasena.isEmpty()){
             return "No valida: la contrasena esta vacia";
