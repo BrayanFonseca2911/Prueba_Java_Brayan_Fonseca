@@ -3,6 +3,9 @@ package com.campuslands.Ejercicios.PARTE_1;
 import java.util.Scanner;
 
 public class Ejercicio2 {
+    //Palíndromo
+    //Implemente boolean esPalindromo(String texto), que devuelva true si el texto se lee igual de izquierda
+    //a derecha y de derecha a izquierda, sin tener en cuenta mayúsculas ni espacios.
     public static boolean Palindromo(String texto){
         if (texto == null){
             return false;
