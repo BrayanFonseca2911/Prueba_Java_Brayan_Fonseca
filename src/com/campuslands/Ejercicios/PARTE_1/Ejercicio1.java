@@ -1,6 +1,7 @@
 package com.campuslands.Ejercicios.PARTE_1;
 
 import java.util.Locale;
+import java.util.Scanner;
 
 public class Ejercicio1 {
     // 1. Estadísticas de un arreglo
@@ -34,7 +35,17 @@ public class Ejercicio1 {
         System.out.printf(Locale.US,"Mayor: %d | Menor: %d | Promedio: %.2f | Pares: %d%n", mayor, menor, promedio, pares );
     }
     public static void main(String[] args) {
-            int[] ejemplo = {4, 9, 2, 5, 10};
-            EstadisticasArreglo(ejemplo);
+        Scanner scanner=new Scanner(System.in);
+
+        System.out.println("Dime ¿Cuantos numeros desea calcular? ");
+        int cantidad = scanner.nextInt();
+
+        int[] UsuarioNumeros = new int[cantidad];
+        for  (int i = 0; i < cantidad; i++) {
+            System.out.println("Ingresa el numero " + (i + 1) + ": ");
+            UsuarioNumeros[i] = scanner.nextInt();
+        }
+            EstadisticasArreglo(UsuarioNumeros);
+        scanner.close();
     }
 }
