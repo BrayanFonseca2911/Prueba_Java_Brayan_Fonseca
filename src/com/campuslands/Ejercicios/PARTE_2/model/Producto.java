@@ -85,3 +85,4 @@ public class Producto {
         return String.format("%s | %-20s | %-10s | %10s | Stock: %d", codigo, nombre, categoria, LimpiarPrecio(precio), stock);
     }
 }
+
