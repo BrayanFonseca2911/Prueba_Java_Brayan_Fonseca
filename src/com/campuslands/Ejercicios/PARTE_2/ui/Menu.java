@@ -260,4 +260,12 @@ public class Menu {
         }
         return categorias[seleccion - 1];
     }
+
+    private String leerTexto(String mensaje){
+        System.out.println(mensaje);
+        if(!scanner.hasNextLine()){
+            return null;
+        }
+        return scanner.nextLine().trim();
+    }
 }
