@@ -49,7 +49,7 @@ public class Venta {
     for(DetalleVenta detalle : detalles){
         sb.append(detalle).append('\n');
     }
-    sb.append(String.format(" %-25s %s, TOTAL", Producto.LimpiarPrecio(getTotal())));
+    sb.append(String.format(" %-25s %s", "TOTAL", Producto.LimpiarPrecio(getTotal())));
     return sb.toString();
     }
 }

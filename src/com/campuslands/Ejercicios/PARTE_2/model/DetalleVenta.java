@@ -9,7 +9,7 @@ public class DetalleVenta {
         if(producto == null){
             throw new IllegalArgumentException("Producto no puede ser nulo");
         }
-        if(cantidad < 0){
+        if(cantidad <= 0){
             throw new IllegalArgumentException("La cantidad debe ser mayor a 0");
         }
         this.producto = producto;

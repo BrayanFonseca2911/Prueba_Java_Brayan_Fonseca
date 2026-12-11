@@ -16,7 +16,7 @@ public class InventarioService {
 
     public void agregarProducto(Producto producto) throws ProductoDuplicadoException {
         if (producto == null) {
-            throw new IllegalAccessError("No se puede agregar un producto");
+            throw new IllegalArgumentException("No se puede agregar un producto nulo");
         }
         String codigo = producto.getCodigo();
         if (productos.containsKey(codigo)) {

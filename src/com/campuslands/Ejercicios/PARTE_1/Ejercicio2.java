@@ -6,7 +6,7 @@ public class Ejercicio2 {
     //Palíndromo
     //Implemente boolean esPalindromo(String texto), que devuelva true si el texto se lee igual de izquierda
     //a derecha y de derecha a izquierda, sin tener en cuenta mayúsculas ni espacios.
-    public static boolean Palindromo(String texto){
+    public static boolean esPalindromo(String texto){
         if (texto == null){
             return false;
         }
@@ -29,7 +29,7 @@ public class Ejercicio2 {
         System.out.println("Ingresa una frase o una palabra: ");
         String texto=scanner.nextLine();
 
-        if  (Palindromo(texto)){
+        if  (esPalindromo(texto)){
             System.out.println("Esto es un palíndromo. ");
         }else{
             System.out.println("Esto NO es un palindromo. ");

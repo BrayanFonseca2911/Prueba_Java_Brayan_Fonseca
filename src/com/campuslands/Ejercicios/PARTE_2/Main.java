@@ -21,11 +21,11 @@ public class Main {
 
     private static void cargarDatosIniciales(InventarioService inventarioService) {
         try {
-            inventarioService.agregarProducto(new Producto("P001", "Arroz 500 g", Categoria.Alimentos, 3500, 20));
-            inventarioService.agregarProducto(new Producto("P002", "Gaseosa 1,5 L", Categoria.Bebidas, 4200, 12));
-            inventarioService.agregarProducto(new Producto("P003", "Cuaderno 100 hojas", Categoria.Papeleria, 5000, 3));
-            inventarioService.agregarProducto(new Producto("P004", "Jabón en barra", Categoria.Aseo, 2800, 15));
-            inventarioService.agregarProducto(new Producto("P005", "Leche 1 L", Categoria.Alimentos, 4500, 2));
+            inventarioService.agregarProducto(new Producto("P001", "Arroz 500 g", Categoria.ALIMENTOS, 3500, 20));
+            inventarioService.agregarProducto(new Producto("P002", "Gaseosa 1,5 L", Categoria.BEBIDAS, 4200, 12));
+            inventarioService.agregarProducto(new Producto("P003", "Cuaderno 100 hojas", Categoria.PAPELERIA, 5000, 3));
+            inventarioService.agregarProducto(new Producto("P004", "Jabón en barra", Categoria.ASEO, 2800, 15));
+            inventarioService.agregarProducto(new Producto("P005", "Leche 1 L", Categoria.ALIMENTOS, 4500, 2));
         } catch (ProductoDuplicadoException e) {
             System.out.println("Error al cargar datos iniciales: " + e.getMessage());
         }

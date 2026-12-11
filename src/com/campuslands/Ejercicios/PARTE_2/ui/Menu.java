@@ -9,7 +9,6 @@ import com.campuslands.Ejercicios.PARTE_2.model.Producto;
 import com.campuslands.Ejercicios.PARTE_2.model.Venta;
 import com.campuslands.Ejercicios.PARTE_2.service.InventarioService;
 import com.campuslands.Ejercicios.PARTE_2.service.VentaService;
-import jdk.swing.interop.SwingInterOpUtils;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -94,13 +93,12 @@ public class Menu {
         System.out.println("============================");
         System.out.println("      BUSCAR PRODUCTO       ");
         System.out.println("============================");
-        List<Producto> lista = inventarioService.listarProductos();
-        if (lista.isEmpty()){
-            System.out.println("No hay productos registrados");
-            return;
-        }
-        for (Producto producto : lista){
+        String codigo = leerTexto("Codigo del producto: ");
+        try {
+            Producto producto = inventarioService.buscarPorCodigo(codigo);
             System.out.println(producto);
+        } catch (ProductoNoEncontradoException e) {
+            System.out.println("Error: " + e.getMessage());
         }
     }
     private void listarProductos(){
@@ -216,7 +214,7 @@ public class Menu {
 
         try {
             Venta venta = ventaService.registrarVenta(items);
-            System.out.println("\nVenta #" + venta.getNumero() + "registrada");
+            System.out.println("\nVenta #" + venta.getNumero() + " registrada");
             for (DetalleVenta detalle : venta.getDetalles()){
                 System.out.println(detalle);
             }
@@ -251,7 +249,7 @@ public class Menu {
         Categoria[] categorias = Categoria.values();
         System.out.println("Categorias disponibles: ");
         for (int i = 0; i<categorias.length; i++){
-            System.out.println(" " + (i + 1) + categorias[i]);
+            System.out.println(" " + (i + 1) + ". " + categorias[i]);
         }
         int seleccion = leerEntero("Seleccione el numero de la categoria: ");
         if (seleccion < 1 || seleccion > categorias.length){

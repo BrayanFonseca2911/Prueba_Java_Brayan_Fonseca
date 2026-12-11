@@ -52,6 +52,7 @@ public class Producto {
         if (categoria == null){
             throw new IllegalArgumentException("La categoria no puede ser nula");
         }
+        this.categoria = categoria;
     }
 
     public double getPrecio() { return precio; }
@@ -67,7 +68,7 @@ public class Producto {
 
     public void setStock(int stock){
         if (stock < 0){
-            throw new IllegalArgumentException("El stock debe ser mayor a 0");
+            throw new IllegalArgumentException("El stock NO debe ser menor a 0");
         }
         this.stock = stock;
     }

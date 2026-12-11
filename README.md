@@ -107,7 +107,7 @@ La carpeta `src/com/campuslands/Ejercicios/PARTE_1` agrupa **cinco ejercicios in
   Determina si una palabra o frase ingresada por el usuario es un **palíndromo**, es decir, si se lee exactamente igual de izquierda a derecha que de derecha a izquierda, ignorando espacios en blanco y diferencias entre mayúsculas y minúsculas.
 * **¿Cómo funciona el código?**
   1. En `main`, lee una línea completa de texto usando `scanner.nextLine()`.
-  2. El método `Palindromo(String texto)` verifica que el texto no sea `null` y normaliza la cadena convirtiéndola a minúsculas (`toLowerCase()`) y quitando todos los espacios (`replace(" ", "")`).
+  2. El método `esPalindromo(String texto)` verifica que el texto no sea `null` y normaliza la cadena convirtiéndola a minúsculas (`toLowerCase()`) y quitando todos los espacios (`replace(" ", "")`).
   3. Emplea la técnica de **dos punteros**: `inicio` (posición `0`) y `fin` (`Limpio.length() - 1`).
   4. En un ciclo `while (inicio < fin)`, compara los caracteres de ambos extremos (`charAt`). Si encuentra alguna diferencia retorna `false` de inmediato; si cruza toda la cadena sin diferencias, retorna `true`.
 * **Ejemplo de uso:**
@@ -199,7 +199,7 @@ La carpeta `src/com/campuslands/Ejercicios/PARTE_2` implementa una aplicación c
 
 #### 1. Capa de Modelos (`model/`)
 Representa las entidades principales del dominio y sus invariantes:
-* **`Categoria.java`:** Enumeración (`enum`) que define las categorías válidas de productos: `Alimentos`, `Bebidas`, `Aseo` y `Papeleria`.
+* **`Categoria.java`:** Enumeración (`enum`) que define las categorías válidas de productos: `ALIMENTOS`, `BEBIDAS`, `ASEO` y `PAPELERIA`.
 * **`Producto.java`:** Modela cada artículo de la tienda con `codigo` (inmutable, normalizado con `trim().toUpperCase()`), `nombre`, `categoria`, `precio` y `stock`. Valida en su constructor y *setters* que los textos no estén vacíos, que el precio sea mayor a `0` y que el stock no sea negativo. Incluye el método utilitario `LimpiarPrecio(double valor)` para formatear montos monetarios con separadores de miles (por ejemplo, `$3.500`).
 * **`DetalleVenta.java`:** Representa una línea dentro de una venta, asociando un `Producto` con la `cantidad` comprada y calculando automáticamente su subtotal (`precio * cantidad`).
 * **`Venta.java`:** Representa una transacción completada con un `numero` consecutivo, la `fecha` de creación (`LocalDateTime`) y la lista de `DetalleVenta` (protegida con copias defensivas). Calcula el monto total de la venta sumando los subtotales de sus detalles.
@@ -231,17 +231,17 @@ Contiene toda la lógica de negocio en memoria:
 
   | Código | Producto | Categoría | Precio | Stock Inicial |
   | :--- | :--- | :--- | ---: | ---: |
-  | `P001` | Arroz 500 g | `Alimentos` | `$3.500` | 20 |
-  | `P002` | Gaseosa 1,5 L | `Bebidas` | `$4.200` | 12 |
-  | `P003` | Cuaderno 100 hojas | `Papeleria` | `$5.000` | 3 |
-  | `P004` | Jabón en barra | `Aseo` | `$2.800` | 15 |
-  | `P005` | Leche 1 L | `Alimentos` | `$4.500` | 2 |
+  | `P001` | Arroz 500 g | `ALIMENTOS` | `$3.500` | 20 |
+  | `P002` | Gaseosa 1,5 L | `BEBIDAS` | `$4.200` | 12 |
+  | `P003` | Cuaderno 100 hojas | `PAPELERIA` | `$5.000` | 3 |
+  | `P004` | Jabón en barra | `ASEO` | `$2.800` | 15 |
+  | `P005` | Leche 1 L | `ALIMENTOS` | `$4.500` | 2 |
 
 * **`Menu.java`:** Gestiona el ciclo principal en consola, valida la lectura segura de enteros y decimales (aceptando coma o punto decimal) y ofrece las siguientes opciones:
   1. **Registrar producto:** Solicita código, nombre, categoría numérica, precio y stock inicial.
-  2. **Buscar producto por código:** Consulta los productos registrados en el sistema.
+  2. **Buscar producto por código:** Solicita el código del producto (insensible a mayúsculas/minúsculas) y muestra su información o informa si no existe.
   3. **Listar productos:** Imprime la tabla completa del inventario actual.
-  4. **Listar productos por categoría:** Filtra los productos según la categoría seleccionada (`Alimentos`, `Bebidas`, `Aseo` o `Papeleria`).
+  4. **Listar productos por categoría:** Filtra los productos según la categoría seleccionada (`ALIMENTOS`, `BEBIDAS`, `ASEO` o `PAPELERIA`).
   5. **Actualizar stock:** Permite sumar unidades (número positivo) o descontar unidades (número negativo) a un producto existente.
   6. **Eliminar producto:** Remueve un producto del catálogo a partir de su código.
   7. **Productos con stock bajo:** Lista los artículos cuyas existencias están por debajo del mínimo ingresado.
@@ -270,6 +270,33 @@ Contiene toda la lógica de negocio en memoria:
    ```bash
    java -cp out com.campuslands.Ejercicios.PARTE_2.Main
    ```
+
+---
+
+## Partes Completadas y Alcance
+
+* **Parte 1 — Ejercicios de lógica (1.1 a 1.5):** Completada en su totalidad (estadísticas de un arreglo sin `Streams` ni `Arrays.sort`, palíndromo, contador de palabras, eliminación de duplicados conservando orden y validador de contraseña).
+* **Parte 2 — Mini proyecto: Inventario de una tienda (2.1 a 2.6):** Completada en su totalidad (modelos con validaciones, excepciones propias, `InventarioService`, `VentaService` atómico, menú interactivo a prueba de errores de entrada y datos iniciales precargados).
+* **Parte 3 — Opcional:** No implementada; el desarrollo se enfocó en dejar las Partes 1 y 2 completamente funcionales, validadas y documentadas.
+
+---
+
+## Colecciones Utilizadas y Justificación
+
+* **`LinkedHashMap<String, Producto>` (en `InventarioService`):**
+  Se eligió una estructura `Map` porque cada producto cuenta con un código único (`P001`, `P002`, etc.) como identificador natural. Esto permite buscar productos por código, comprobar duplicados, actualizar stock y eliminar registros en tiempo constante `O(1)` sin tener que recorrer listas completas. Se optó específicamente por `LinkedHashMap` (en lugar de `HashMap`) para **preservar el orden de inserción** al listar el catálogo en pantalla.
+* **`LinkedHashMap<String, Integer>` (en `Menu.registarVenta` y `Ejercicio3`):**
+  En el registro de ventas permite asociar cada código de producto con las unidades solicitadas, acumulando cantidades automáticamente mediante `merge` si el usuario agrega el mismo código varias veces en una misma compra y conservando el orden en que fueron digitados. En el Ejercicio 3 cumple el mismo propósito para contar la frecuencia de cada palabra manteniendo el orden en que aparece por primera vez en el texto.
+* **`ArrayList<T>` (en `VentaService`, `Venta`, `DetalleVenta`, `Ejercicio4` y `Ejercicio5`):**
+  Se eligió `ArrayList` para almacenar el historial de ventas (`List<Venta>`) y las líneas de cada factura (`List<DetalleVenta>`) porque se trata de registros secuenciales ordenados cronológicamente, donde las operaciones principales son agregar elementos al final y recorrer la lista completa para imprimir facturas o calcular totales. Además, facilita retornar copias defensivas (`new ArrayList<>(...)`) para proteger el encapsulamiento de las clases.
+
+---
+
+## Dificultades Encontradas
+
+* **Atomicidad en ventas con múltiples productos:** Garantizar que, si una venta incluye varios artículos y alguno no tiene stock suficiente, no quede descontado parcialmente el inventario de los productos anteriores. Se resolvió dividiendo `VentaService.registrarVenta` en dos etapas: primero se validan todos los códigos y existencias en memoria y, únicamente si todos cumplen, se procede a descontar el stock y guardar la venta.
+* **Manejo de errores de entrada en consola con `Scanner`:** Evitar que la aplicación terminara abruptamente por `InputMismatchException` o `NumberFormatException` cuando el usuario ingresaba letras en campos numéricos. Se solucionó centralizando la lectura por líneas completas (`nextLine()`) en métodos auxiliares con conversión segura (`Integer.parseInt`, `Double.parseDouble`) dentro de ciclos `while` y bloques `try-catch`.
+* **Formateo consistente de precios y facturas:** Presentar tanto el listado del inventario como el resumen de cada venta alineados en columnas y con formato de moneda (`$3.500`), lo cual se resolvió combinando `DecimalFormat` con `String.format`.
 
 ---
 
