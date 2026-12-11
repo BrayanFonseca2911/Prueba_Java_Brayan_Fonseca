@@ -220,9 +220,25 @@ public class Menu {
             for (DetalleVenta detalle : venta.getDetalles()){
                 System.out.println(detalle);
             }
-            System.out.printf(" %-25s %s%n", "TOTAL", Producto.formatearPrecio(venta.getTotal()));
+            System.out.printf(" %-25s %s%n", "TOTAL", Producto.LimpiarPrecio(venta.getTotal()));
         } catch (ProductoNoEncontradoException | StockInsuficienteException | IllegalArgumentException e){
             System.out.println("Error: " +e.getMessage());
         }
+    }
+
+    private void verVentasRealizadas(){
+        System.out.println("============================");
+        System.out.println("     VENTAS REALIZADAS      ");
+        System.out.println("============================");
+        List<Venta> ventas = ventaService.listarVentas();
+        if (ventas.isEmpty()){
+            System.out.println("Aun no se a registrado ventas");
+            return;
+        }
+        for (Venta venta : ventas){
+            System.out.println(venta);
+            System.out.println("--------------------------");
+        }
+        System.out.println("Total vendido acumulado: " + Producto.LimpiarPrecio(ventaService.totalVendido()));
     }
 }
