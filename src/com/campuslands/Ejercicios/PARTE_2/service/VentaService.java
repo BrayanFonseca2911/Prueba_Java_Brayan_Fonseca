@@ -16,12 +16,14 @@ public class VentaService {
     private final List<Venta> ventas;
     private int consecutivo;
 
+    // Conecta con el inventario e inicia la lista de ventas y el consecutivo en 1
     public VentaService(InventarioService inventarioService) {
         this.inventarioService = inventarioService;
         this.ventas = new ArrayList<>();
         this.consecutivo = 1;
     }
 
+    // Valida el stock de todos los items y si todo esta bien descuenta y guarda la venta
     public Venta registrarVenta(Map<String, Integer> items) throws ProductoNoEncontradoException, StockInsuficienteException {
 
         if(items == null || items.isEmpty()){
@@ -59,10 +61,12 @@ public class VentaService {
         return venta;
     }
 
+    // Devuelve el historial de todas las ventas registradas
     public List<Venta> listarVentas() {
         return new ArrayList<>(ventas);
     }
 
+    // Suma el dinero total de todas las ventas hechas hasta el momento
     public double totalVendido() {
         double total = 0;
         for (Venta v : ventas) {

@@ -11,6 +11,7 @@ public class Venta {
     private final LocalDateTime fecha;
     private final List<DetalleVenta> detalles;
 
+    // En este metodo se Inicializa una venta validando su número, fecha y lista de detalles
     public Venta(int numero, LocalDateTime fecha, List<DetalleVenta> detalles) {
         if (numero <= 0){
             throw new IllegalArgumentException("El numero de venta debe ser mayor a 0");
@@ -30,8 +31,10 @@ public class Venta {
 
     public LocalDateTime getFecha() { return fecha; }
 
+    // Devuelve una copia de los detalles para proteger la lista original
     public List<DetalleVenta> getDetalles() { return new ArrayList<>(detalles); }
 
+    // Suma los subtotales de todos los productos de la venta
     public double getTotal(){
         double total = 0;
         for (DetalleVenta detalle : detalles){
@@ -40,6 +43,7 @@ public class Venta {
         return total;
     }
 
+    // Arma el recibo completo de la venta con fecha, productos y total
     @Override
     public String toString(){
     DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");

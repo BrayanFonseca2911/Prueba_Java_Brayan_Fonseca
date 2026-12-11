@@ -10,6 +10,7 @@ public class Ejercicio4 {
     //Reciba un arreglo de enteros y devuelva uno nuevo sin elementos repetidos, conservando el orden en que
     //aparecen por primera vez.
 
+    // En este metodo, guarda solo la primera vez que aparece cada numero y devuelve el nuevo arreglo SIN numeros duplicados
     public static int[] EliminarDuplicados(int[] numeros){
         if (numeros == null){
             return new int[0];
@@ -28,6 +29,7 @@ public class Ejercicio4 {
         }
         return resultado;
     }
+    // Lee los numeros captados por consola y muestra el arreglo antes y despues de limpiar repetidos
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 

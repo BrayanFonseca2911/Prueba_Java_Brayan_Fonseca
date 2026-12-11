@@ -11,6 +11,7 @@ public class Producto {
     private double precio;
     private int stock;
 
+    // Este metodo crea el producto validando que todos sus datos sean correctos
     public Producto(String codigo, String nombre, Categoria categoria, double precio, int stock) {
         if (codigo == null || codigo.isBlank()){
             throw new IllegalArgumentException("El codigo no puede estar vacio");
@@ -39,6 +40,7 @@ public class Producto {
 
     public String getNombre() { return nombre; }
 
+    // Cambia el nombre validando que no quede vacio
     public void setNombre(String nombre){
         if (nombre == null || nombre.isBlank()){
             throw new IllegalArgumentException("El nombre nunca debe estar vacio");
@@ -48,6 +50,7 @@ public class Producto {
 
     public Categoria getCategoria(){ return categoria; }
 
+    // Actualiza la categoria verificando que no esté nula
     public void setCategoria(Categoria categoria){
         if (categoria == null){
             throw new IllegalArgumentException("La categoria no puede ser nula");
@@ -57,6 +60,7 @@ public class Producto {
 
     public double getPrecio() { return precio; }
 
+    // Cambia el precio y verifica que el precio sea mayor a 0
     public void setPrecio(double precio){
         if (precio <= 0){
             throw new IllegalArgumentException("El precio debe ser mayor a 0");
@@ -66,6 +70,7 @@ public class Producto {
 
     public int getStock() { return stock; }
 
+    // Actualiza el stock teniendo en cuenta que el stock debe ser mayor a 0
     public void setStock(int stock){
         if (stock < 0){
             throw new IllegalArgumentException("El stock NO debe ser menor a 0");
@@ -73,6 +78,7 @@ public class Producto {
         this.stock = stock;
     }
 
+    // Da formato de moneda al valor numerico, por ejemplo $3.500
     public static String LimpiarPrecio(double valor){
         DecimalFormatSymbols simbolos = new DecimalFormatSymbols();
         simbolos.setDecimalSeparator('.');
@@ -81,6 +87,7 @@ public class Producto {
         return "$" + format.format(valor);
     }
 
+    // Muestra toda la informacion del producto alineada en una linea
     @Override
     public String toString(){
         return String.format("%s | %-20s | %-10s | %10s | Stock: %d", codigo, nombre, categoria, LimpiarPrecio(precio), stock);

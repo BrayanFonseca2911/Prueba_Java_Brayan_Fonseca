@@ -9,6 +9,7 @@ import com.campuslands.Ejercicios.PARTE_2.ui.Menu;
 
 public class Main {
 
+    // Inicializa los servicios, carga los productos de prueba y arranca el menu
     public static void main(String[] args) {
         InventarioService inventarioService = new InventarioService();
         cargarDatosIniciales(inventarioService);
@@ -19,6 +20,7 @@ public class Main {
         menu.iniciar();
     }
 
+    // Registra los 5 productos iniciales con los que empieza la tienda
     private static void cargarDatosIniciales(InventarioService inventarioService) {
         try {
             inventarioService.agregarProducto(new Producto("P001", "Arroz 500 g", Categoria.ALIMENTOS, 3500, 20));

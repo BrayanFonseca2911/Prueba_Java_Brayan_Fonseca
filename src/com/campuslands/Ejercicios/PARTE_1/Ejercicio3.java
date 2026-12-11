@@ -9,6 +9,7 @@ public class Ejercicio3 {
     //Dado un texto, devuelva un Map<String, Integer> con la cantidad de veces que aparece cada palabra, sin
     //distinguir mayúsculas de minúsculas.
 
+    // Primero se separa el texto por espacios y cuenta cuantas veces sale cada palabra en un Map
     public static Map<String, Integer> ContadorPalabras(String texto){
         Map<String, Integer> Conteo = new LinkedHashMap<>();
         if (texto == null || texto.isBlank()){
@@ -21,6 +22,7 @@ public class Ejercicio3 {
         }
         return Conteo;
     }
+    // Pide una frase al usuario por la terminal e imprime el conteo de cada palabra dependiendo la frase del usuario
     public static void main(String[]args){
         Scanner scanner=new Scanner(System.in);
 

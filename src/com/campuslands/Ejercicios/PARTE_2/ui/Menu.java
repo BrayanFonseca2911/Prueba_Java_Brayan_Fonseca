@@ -20,12 +20,14 @@ public class Menu {
     private final VentaService ventaService;
     private final Scanner scanner;
 
+    // Recibe los servicios e inicializa el Scanner para leer datos por consola
     public Menu(InventarioService inventarioService, VentaService ventaService) {
         this.inventarioService = inventarioService;
         this.ventaService = ventaService;
         this.scanner = new Scanner(System.in);
     }
 
+    // Mantiene el menu corriendo en bucle hasta que el usuario elija 0
     public void iniciar() {
         int opcion = -1;
 
@@ -51,6 +53,7 @@ public class Menu {
         }
     }
 
+    // Imprime en pantalla todas las opciones disponibles de la tienda
     private void mostrarOpciones(){
         System.out.println("============================");
         System.out.println("=   TIENDA EL INVENTARIO   =");
@@ -68,6 +71,7 @@ public class Menu {
         System.out.println(" 0. Salir");
     }
 
+    // Pide los datos por consola y registra un nuevo producto en el inventario
     private void registrarProducto(){
         System.out.println("============================");
         System.out.println("    REGISTRAR PRODUCTO      ");
@@ -89,6 +93,7 @@ public class Menu {
             System.out.println("Error: " +e.getMessage());
         }
     }
+    // Pide un codigo y muestra la informacion del producto si existe
     private void buscarProducto(){
         System.out.println("============================");
         System.out.println("      BUSCAR PRODUCTO       ");
@@ -101,6 +106,7 @@ public class Menu {
             System.out.println("Error: " + e.getMessage());
         }
     }
+    // Muestra en consola todos los productos registrados actualmente
     private void listarProductos(){
         System.out.println("============================");
         System.out.println("      LISTAR PRODUCTOS      ");
@@ -114,6 +120,7 @@ public class Menu {
             System.out.println(producto);
         }
     }
+    // Pide elegir una categoria y lista solo los productos de esa categoria
     private void listarPorCategoria() {
         System.out.println("============================");
         System.out.println("    LISTAR POR CATEGORIA    ");
@@ -131,6 +138,7 @@ public class Menu {
             System.out.println(producto);
         }
     }
+    // Permite sumar o descontar unidades al stock de un producto
     private void actualizarStock(){
         System.out.println("============================");
         System.out.println("      ACTUALIZAR STOCK      ");
@@ -146,6 +154,7 @@ public class Menu {
         }
     }
 
+    // Pide el codigo de un producto para eliminarlo del inventario
     private void eliminarProducto(){
         System.out.println("============================");
         System.out.println("      ELIMINAR PRODUCTO     ");
@@ -159,6 +168,7 @@ public class Menu {
         }
     }
 
+    // Pide un minimo y muestra los productos que tienen stock por debajo de ese valor
     private void productosConStockBajo(){
         System.out.println("============================");
         System.out.println("    PRODUCTOS STOCK BAJO    ");
@@ -178,6 +188,7 @@ public class Menu {
         }
     }
 
+    // Permite agregar varios productos hasta escribir FIN y procesa la venta
     private void registarVenta(){
         System.out.println("============================");
         System.out.println("       REGISTAR VENTA       ");
@@ -224,6 +235,7 @@ public class Menu {
         }
     }
 
+    // Muestra todas las facturas guardadas junto con el total acumulado vendido
     private void verVentasRealizadas(){
         System.out.println("============================");
         System.out.println("     VENTAS REALIZADAS      ");
@@ -240,11 +252,13 @@ public class Menu {
         System.out.println("Total vendido acumulado: " + Producto.LimpiarPrecio(ventaService.totalVendido()));
     }
 
+    // Imprime el valor economico total de toda la mercancia actual
     private void valorTotalInventario(){
         double total = inventarioService.valorTotalInventario();
         System.out.println("\nValor total del inventario: " + Producto.LimpiarPrecio(total));
     }
 
+    // Muestra las categorias numeradas para que el usuario seleccione una
     private Categoria seleccionarCategoria(){
         Categoria[] categorias = Categoria.values();
         System.out.println("Categorias disponibles: ");
@@ -259,6 +273,7 @@ public class Menu {
         return categorias[seleccion - 1];
     }
 
+    // Lee una linea de texto quitando espacios sobrantes a los lados
     private String leerTexto(String mensaje){
         System.out.println(mensaje);
         if(!scanner.hasNextLine()){
@@ -267,6 +282,7 @@ public class Menu {
         return scanner.nextLine().trim();
     }
 
+    // Pide un numero entero y vuelve a preguntar si el usuario ingresa letras
     private int leerEntero(String mensaje){
         while (true){
             System.out.println(mensaje);
@@ -282,6 +298,7 @@ public class Menu {
         }
     }
 
+    // Pide un numero decimal aceptando coma o punto sin que el programa se cierre
     private double leerDouble(String mensaje){
         while (true){
             System.out.println(mensaje);
