@@ -54,7 +54,7 @@ Prueba_Java_Brayan_Fonseca/
 
 ## Requisitos Previos y Compilación General
 
-* **Java JDK:** Versión **14 o superior** (el proyecto fue desarrollado y probado sobre **OpenJDK / Temurin 25**, utilizando expresiones `switch` modernas y métodos como `String.isBlank()`).
+* **Java JDK:** Versión **17 o superior** (compatible con Java 17 LTS en adelante; desarrollado y probado sobre **OpenJDK / Temurin 25**).
 * **IDE (Opcional):** IntelliJ IDEA, Eclipse o Visual Studio Code con extensión para Java.
 
 ### Compilar todo el proyecto desde la terminal
