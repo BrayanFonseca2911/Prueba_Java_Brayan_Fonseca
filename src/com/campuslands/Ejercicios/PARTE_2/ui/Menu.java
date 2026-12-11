@@ -110,4 +110,21 @@ public class Menu {
             System.out.println(producto);
         }
     }
+    private void listarPorCategoria(){
+        System.out.println("============================");
+        System.out.println("    LISTAR POR CATEGORIA    ");
+        System.out.println("============================");
+        Categoria categoria = seleccionarCategoria();
+        if (categoria == null){
+            return;
+        }
+        List<Producto>lista = inventarioService.listarPorCategoria(categoria);
+        if (lista.isEmpty()){
+            System.out.println("No hay productos registrados");
+            return;
+        }
+        for (Producto producto: lista){
+            System.out.println(producto);
+        }
+    }
 }
