@@ -143,4 +143,17 @@ public class Menu {
             System.out.println("Error: " +e.getMessage());
         }
     }
+
+    private void eliminarProducto(){
+        System.out.println("============================");
+        System.out.println("      ELIMINAR PRODUCTO     ");
+        System.out.println("============================");
+        String codigo = leerTexto("Codigo del producto a eliminar: ");
+        try{
+            inventarioService.eliminarProducto(codigo);
+            System.out.println("Producto eliminado exitosamente.");
+        } catch (ProductoNoEncontradoException e){
+            System.out.println("Error: " +e.getMessage());
+        }
+    }
 }
