@@ -97,4 +97,17 @@ public class Menu {
             System.out.println(producto);
         }
     }
+    private void listarProductos(){
+        System.out.println("============================");
+        System.out.println("      LISTAR PRODUCTOS      ");
+        System.out.println("============================");
+        List<Producto> lista = inventarioService.listarProductos();
+        if (lista.isEmpty()){
+            System.out.println("No hay productos registrados");
+            return;
+        }
+        for (Producto producto : lista){
+            System.out.println(producto);
+        }
+    }
 }
