@@ -4,12 +4,16 @@ import com.campuslands.Ejercicios.PARTE_2.exception.ProductoDuplicadoException;
 import com.campuslands.Ejercicios.PARTE_2.exception.ProductoNoEncontradoException;
 import com.campuslands.Ejercicios.PARTE_2.exception.StockInsuficienteException;
 import com.campuslands.Ejercicios.PARTE_2.model.Categoria;
+import com.campuslands.Ejercicios.PARTE_2.model.DetalleVenta;
 import com.campuslands.Ejercicios.PARTE_2.model.Producto;
+import com.campuslands.Ejercicios.PARTE_2.model.Venta;
 import com.campuslands.Ejercicios.PARTE_2.service.InventarioService;
 import com.campuslands.Ejercicios.PARTE_2.service.VentaService;
 import jdk.swing.interop.SwingInterOpUtils;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 
 public class Menu {
@@ -172,6 +176,52 @@ public class Menu {
                 System.out.println(producto);
             }
         } catch (IllegalArgumentException e){
+            System.out.println("Error: " +e.getMessage());
+        }
+    }
+
+    private void registarVenta(){
+        System.out.println("============================");
+        System.out.println("       REGISTAR VENTA       ");
+        System.out.println("============================");
+        Map<String, Integer> items = new LinkedHashMap<>();
+
+        while (true){
+            String codigo = leerTexto("Codigo del producto (Escribe FIN para terminar: ");
+            if (codigo == null || codigo.equalsIgnoreCase("FIN")){
+                break;
+            }
+
+            try{
+                inventarioService.buscarPorCodigo(codigo);
+            } catch (ProductoNoEncontradoException e) {
+                System.out.println("Error: " +e.getMessage());
+                continue;
+            }
+
+            int cantidad = leerEntero("Cantidad: ");
+            if (cantidad <= 0){
+                System.out.println("Error: la cantidad debe ser mayor a 0");
+                continue;
+            }
+
+            String clave = codigo.trim().toUpperCase();
+            items.merge(clave, cantidad, Integer::sum);
+        }
+
+        if  (items.isEmpty()){
+            System.out.println("VENTA CANCELADA -- PQ NO S AGREGARON PRODUCTOS");
+            return;
+        }
+
+        try {
+            Venta venta = ventaService.registrarVenta(items);
+            System.out.println("\nVenta #" + venta.getNumero() + "registrada");
+            for (DetalleVenta detalle : venta.getDetalles()){
+                System.out.println(detalle);
+            }
+            System.out.printf(" %-25s %s%n", "TOTAL", Producto.formatearPrecio(venta.getTotal()));
+        } catch (ProductoNoEncontradoException | StockInsuficienteException | IllegalArgumentException e){
             System.out.println("Error: " +e.getMessage());
         }
     }
