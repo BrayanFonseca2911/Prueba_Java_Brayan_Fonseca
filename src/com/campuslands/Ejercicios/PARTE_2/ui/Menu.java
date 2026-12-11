@@ -1,6 +1,8 @@
 package com.campuslands.Ejercicios.PARTE_2.ui;
 
 import com.campuslands.Ejercicios.PARTE_2.exception.ProductoDuplicadoException;
+import com.campuslands.Ejercicios.PARTE_2.exception.ProductoNoEncontradoException;
+import com.campuslands.Ejercicios.PARTE_2.exception.StockInsuficienteException;
 import com.campuslands.Ejercicios.PARTE_2.model.Categoria;
 import com.campuslands.Ejercicios.PARTE_2.model.Producto;
 import com.campuslands.Ejercicios.PARTE_2.service.InventarioService;
@@ -125,6 +127,20 @@ public class Menu {
         }
         for (Producto producto: lista){
             System.out.println(producto);
+        }
+    }
+    private void actualizarStock(){
+        System.out.println("============================");
+        System.out.println("      ACTUALIZAR STOCK      ");
+        System.out.println("============================");
+        String codigo = leerTexto("Codigo del producto: ");
+        int cantidad = leerEntero("Cantidad a sumar (use numero negativo para restar): ");
+        try{
+            inventarioService.actualizarStock(codigo, cantidad);
+            Producto actualizado = inventarioService.buscarPorCodigo(codigo);
+            System.out.println("Stock actualizado. Nuevo estado: " + actualizado);
+        } catch (ProductoNoEncontradoException | StockInsuficienteException e){
+            System.out.println("Error: " +e.getMessage());
         }
     }
 }
