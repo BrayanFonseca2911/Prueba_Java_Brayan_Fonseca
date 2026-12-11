@@ -156,4 +156,23 @@ public class Menu {
             System.out.println("Error: " +e.getMessage());
         }
     }
+
+    private void productosConStockBajo(){
+        System.out.println("============================");
+        System.out.println("    PRODUCTOS STOCK BAJO    ");
+        System.out.println("============================");
+        int minimo = leerEntero("Ingrese el stock minimo: ");
+        try{
+            List<Producto> lista = inventarioService.productosConStockBajo(minimo);
+            if (lista.isEmpty()){
+                System.out.println("No hay productos con stock menor a " + minimo + ".");
+                return;
+            }
+            for (Producto producto : lista){
+                System.out.println(producto);
+            }
+        } catch (IllegalArgumentException e){
+            System.out.println("Error: " +e.getMessage());
+        }
+    }
 }
