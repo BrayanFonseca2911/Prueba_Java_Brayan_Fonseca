@@ -241,4 +241,9 @@ public class Menu {
         }
         System.out.println("Total vendido acumulado: " + Producto.LimpiarPrecio(ventaService.totalVendido()));
     }
+
+    private void valorTotalInventario(){
+        double total = inventarioService.valorTotalInventario();
+        System.out.println("\nValor total del inventario: " + Producto.LimpiarPrecio(total));
+    }
 }
