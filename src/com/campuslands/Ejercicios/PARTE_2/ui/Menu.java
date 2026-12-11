@@ -7,6 +7,7 @@ import com.campuslands.Ejercicios.PARTE_2.service.InventarioService;
 import com.campuslands.Ejercicios.PARTE_2.service.VentaService;
 import jdk.swing.interop.SwingInterOpUtils;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class Menu {
@@ -81,6 +82,19 @@ public class Menu {
             System.out.println("Producto registrado exitosamente.");
         } catch (ProductoDuplicadoException | IllegalArgumentException e){
             System.out.println("Error: " +e.getMessage());
+        }
+    }
+    private void buscarProducto(){
+        System.out.println("============================");
+        System.out.println("      BUSCAR PRODUCTO       ");
+        System.out.println("============================");
+        List<Producto> lista = inventarioService.listarProductos();
+        if (lista.isEmpty()){
+            System.out.println("No hay productos registrados");
+            return;
+        }
+        for (Producto producto : lista){
+            System.out.println(producto);
         }
     }
 }
