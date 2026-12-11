@@ -1,0 +1,86 @@
+package com.campuslands.Ejercicios.PARTE_2.ui;
+
+import com.campuslands.Ejercicios.PARTE_2.exception.ProductoDuplicadoException;
+import com.campuslands.Ejercicios.PARTE_2.model.Categoria;
+import com.campuslands.Ejercicios.PARTE_2.model.Producto;
+import com.campuslands.Ejercicios.PARTE_2.service.InventarioService;
+import com.campuslands.Ejercicios.PARTE_2.service.VentaService;
+import jdk.swing.interop.SwingInterOpUtils;
+
+import java.util.Scanner;
+
+public class Menu {
+    private final InventarioService inventarioService;
+    private final VentaService ventaService;
+    private final Scanner scanner;
+
+    public Menu(InventarioService inventarioService, VentaService ventaService) {
+        this.inventarioService = inventarioService;
+        this.ventaService = ventaService;
+        this.scanner = new Scanner(System.in);
+    }
+
+    public void iniciar() {
+        int opcion = -1;
+
+        while (opcion != 0){
+            mostrarOpciones();
+            opcion = leerEntero("Seleccione una opcion: ");
+
+            switch (opcion){
+                case 1 -> registrarProducto();
+                case 2 -> buscarProducto();
+                case 3 -> listarProductos();
+                case 4 -> listarPorCategoria();
+                case 5 -> actualizarStock();
+                case 6 -> eliminarProducto();
+                case 7 -> productosConStockBajo();
+                case 8 -> registarVenta();
+                case 9 -> verVentasRealizadas();
+                case 10 -> valorTotalInventario();
+                case 0 -> System.out.println("Saliendo del Programa. ¡Hasta luego!");
+                default -> System.out.println("Opcion no valida. Por favor intente de nuevo. ");
+            }
+            System.out.println();
+        }
+    }
+
+    private void mostrarOpciones(){
+        System.out.println("============================");
+        System.out.println("=   TIENDA EL INVENTARIO   =");
+        System.out.println("============================");
+        System.out.println(" 1. Registrar producto");
+        System.out.println(" 2. Buscar producto por código");
+        System.out.println(" 3. Listar productos");
+        System.out.println(" 4. Listar productos por categoría");
+        System.out.println(" 5. Actualizar stock");
+        System.out.println(" 6. Eliminar producto");
+        System.out.println(" 7. Productos con stock bajo");
+        System.out.println(" 8. Registrar venta");
+        System.out.println(" 9. Ver ventas realizadas");
+        System.out.println("10. Valor total del inventario");
+        System.out.println(" 0. Salir");
+    }
+
+    private void registrarProducto(){
+        System.out.println("============================");
+        System.out.println("    REGISTRAR PRODUCTO      ");
+        System.out.println("============================");
+        String codigo = LeerTexto("Codigo: ");
+        String nombre = LeerTexto("Nombre: ");
+        Categoria categoria = seleccionarCategoria();
+        if (categoria == null){
+            return;
+        }
+        double precio = leerDouble("Precio: ");
+        int stock = leerEntero("Stock inicial: ");
+
+        try{
+            Producto producto = new Producto(codigo, nombre, categoria, precio, stock);
+            inventarioService.agregarProducto(producto);
+            System.out.println("Producto registrado exitosamente.");
+        } catch (ProductoDuplicadoException | IllegalArgumentException e){
+            System.out.println("Error: " +e.getMessage());
+        }
+    }
+}
