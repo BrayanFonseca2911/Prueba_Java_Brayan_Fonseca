@@ -38,9 +38,9 @@ public class InventarioService {
         return producto;
     }
 
-    public List<Producto> ListarProductos() {return new ArrayList<>(productos.values());}
+    public List<Producto> listarProductos() {return new ArrayList<>(productos.values());}
 
-    public List<Producto> ListarPorCategoria(Categoria categoria){
+    public List<Producto> listarPorCategoria(Categoria categoria){
         List<Producto> resultado = new ArrayList<>();
         if (categoria == null) {
             return resultado;

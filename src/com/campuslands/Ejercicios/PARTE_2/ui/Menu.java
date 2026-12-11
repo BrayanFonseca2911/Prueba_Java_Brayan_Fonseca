@@ -73,8 +73,8 @@ public class Menu {
         System.out.println("============================");
         System.out.println("    REGISTRAR PRODUCTO      ");
         System.out.println("============================");
-        String codigo = LeerTexto("Codigo: ");
-        String nombre = LeerTexto("Nombre: ");
+        String codigo = leerTexto("Codigo: ");
+        String nombre = leerTexto("Nombre: ");
         Categoria categoria = seleccionarCategoria();
         if (categoria == null){
             return;
@@ -116,7 +116,7 @@ public class Menu {
             System.out.println(producto);
         }
     }
-    private void listarPorCategoria(){
+    private void listarPorCategoria() {
         System.out.println("============================");
         System.out.println("    LISTAR POR CATEGORIA    ");
         System.out.println("============================");
@@ -124,7 +124,7 @@ public class Menu {
         if (categoria == null){
             return;
         }
-        List<Producto>lista = inventarioService.listarPorCategoria(categoria);
+        List<Producto> lista = inventarioService.listarPorCategoria(categoria);
         if (lista.isEmpty()){
             System.out.println("No hay productos registrados");
             return;
@@ -267,5 +267,35 @@ public class Menu {
             return null;
         }
         return scanner.nextLine().trim();
+    }
+
+    private int leerEntero(String mensaje){
+        while (true){
+            System.out.println(mensaje);
+            if (!scanner.hasNextLine()){
+                return 0;
+            }
+            String entrada = scanner.nextLine().trim();
+            try{
+                return Integer.parseInt(entrada);
+            }catch (NumberFormatException e){
+                System.out.println("Error: Entrada no valida. Porfavor solo ingrese un numero entero. ");
+            }
+        }
+    }
+
+    private double leerDouble(String mensaje){
+        while (true){
+            System.out.println(mensaje);
+            if (!scanner.hasNextLine()){
+                return 0;
+            }
+            String entrada = scanner.nextLine().trim().replace(",",".");
+            try{
+                return Double.parseDouble(entrada);
+            }catch (NumberFormatException e){
+                System.out.println("Entrada invalida. Profavor ingrese un numero valido");
+            }
+        }
     }
 }
