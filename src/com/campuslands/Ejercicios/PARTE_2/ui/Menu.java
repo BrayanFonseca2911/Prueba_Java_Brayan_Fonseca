@@ -246,4 +246,18 @@ public class Menu {
         double total = inventarioService.valorTotalInventario();
         System.out.println("\nValor total del inventario: " + Producto.LimpiarPrecio(total));
     }
+
+    private Categoria seleccionarCategoria(){
+        Categoria[] categorias = Categoria.values();
+        System.out.println("Categorias disponibles: ");
+        for (int i = 0; i<categorias.length; i++){
+            System.out.println(" " + (i + 1) + categorias[i]);
+        }
+        int seleccion = leerEntero("Seleccione el numero de la categoria: ");
+        if (seleccion < 1 || seleccion > categorias.length){
+            System.out.println("Error: categoria no valida");
+            return null;
+        }
+        return categorias[seleccion - 1];
+    }
 }
